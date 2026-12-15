@@ -31,8 +31,9 @@ calls, no groups yet: only what is needed to send word.
 - **A phone that is taken.** With a PIN, contacts, keys and messages are locked in a vault that
   needs both the PIN and the phone's own screen lock to open. A duress PIN deletes everything;
   messages can delete themselves after a set time; the keyboard is asked not to learn what is typed.
-- **Screenshot protection.** Screenshots and screen recordings show nothing of Pyrsos, and neither
-  does the list of recent apps.
+- **Screenshot protection, if you turn it on.** With "Block screenshots" on in Settings,
+  screenshots and screen recordings show nothing of Pyrsos, and neither does the list of recent
+  apps. It is off at first.
 - **Quiet and light.** No message notifications: open the app to see what arrived. In the
   background it uses the radio's low-power modes and pauses when the battery is low. Android
   requires one silent notice while it relays; it never shows messages.
@@ -43,7 +44,7 @@ protects and what it does not.
 
 ## Status
 
-**Preview, version 0.3.0.** It works between phones and has been tested on a handful of them, but
+**Preview, version 0.3.1.** It works between phones and has been tested on a handful of them, but
 the code has not had an independent security audit yet. Do not rely on it as your only way to
 reach people in a real emergency until it has.
 

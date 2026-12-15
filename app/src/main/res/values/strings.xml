@@ -105,6 +105,8 @@
     <string name="pin_wrong">Wrong PIN.</string>
     <string name="pin_wait">Too many tries. Wait %d seconds.</string>
     <string name="pin_failed">Could not open. Try again.</string>
+    <string name="screenshots_title">Block screenshots</string>
+    <string name="screenshots_note">Screenshots and screen recordings show nothing of Pyrsos, and neither does the list of recent apps. While this is off, anyone holding the phone can take a screenshot of your messages, and the list of recent apps shows the last screen.</string>
     <string name="wipe_title">Delete everything</string>
     <string name="wipe_short">Deletes all contacts, messages and your identity from this phone. Cannot be undone.</string>
     <string name="wipe_note">All contacts, messages and your identity are deleted from this phone, together with the key that opens them. This cannot be undone. Messages that have already left this phone are not deleted from other phones. Pyrsos closes; open it again to start over with a new identity code.</string>

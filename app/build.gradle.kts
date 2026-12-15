@@ -15,8 +15,8 @@ android {
         // 29: the first release with Bluetooth LE connection-oriented channels.
         minSdk = 29
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.3.0"
+        versionCode = 4
+        versionName = "0.3.1"
     }
 
     buildTypes {

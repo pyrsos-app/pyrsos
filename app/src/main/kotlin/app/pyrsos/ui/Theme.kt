@@ -34,6 +34,18 @@ import app.pyrsos.R
 
 enum class ThemeMode { AUTO, DAY, NIGHT }
 
+/** Whether screenshots of Pyrsos are blocked. Off unless the person turns it on. */
+object ScreenshotPrefs {
+    private const val FILE = "ui"
+    private const val KEY = "block_screenshots"
+
+    fun load(context: Context): Boolean =
+        context.getSharedPreferences(FILE, Context.MODE_PRIVATE).getBoolean(KEY, false)
+
+    fun save(context: Context, on: Boolean) =
+        context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putBoolean(KEY, on).apply()
+}
+
 object ThemePrefs {
     private const val FILE = "ui"
     private const val KEY = "theme"

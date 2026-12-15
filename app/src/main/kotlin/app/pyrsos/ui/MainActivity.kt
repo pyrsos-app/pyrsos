@@ -101,11 +101,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Keeps message contents out of screenshots and the recent-apps preview.
-        // Debug builds allow screenshots so device tests can be recorded.
-        if (!BuildConfig.DEBUG) {
-            window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
-        }
+        // If the person asked for it: keeps Pyrsos out of screenshots, recordings and the recent-apps preview.
+        blockScreenshots(ScreenshotPrefs.load(this))
         enableEdgeToEdge()
         themeMode = ThemePrefs.load(this)
         // Nothing here is for autofill services to see or save: not the message, not the PIN.
@@ -277,6 +274,10 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    private fun blockScreenshots(on: Boolean) {
+        if (on) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE) else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+    }
+
     private fun syncRelay() {
         if (RelayPrefs.load(this) && app.nearby.hasPermissions()) RelayService.start(this) else RelayService.stop(this)
     }
@@ -288,6 +289,7 @@ class MainActivity : ComponentActivity() {
         var screen by rememberSaveable(stateSaver = ScreenSaver) { mutableStateOf<Screen>(Screen.Home) }
         var setupDone by remember { mutableStateOf<Boolean?>(null) }
         var relay by remember { mutableStateOf(RelayPrefs.load(this)) }
+        var screenshotsBlocked by remember { mutableStateOf(ScreenshotPrefs.load(this)) }
         var welcome by remember { mutableStateOf(!getSharedPreferences("ui", MODE_PRIVATE).getBoolean(WELCOME_SHOWN, false)) }
         // Set by the welcome dialog's PIN button: Settings then opens on the new-PIN dialog, once.
         var pinFromWelcome by remember { mutableStateOf(false) }
@@ -379,6 +381,12 @@ class MainActivity : ComponentActivity() {
                             relay = it
                             RelayPrefs.save(this, it)
                             syncRelay()
+                        },
+                        blockScreenshots = screenshotsBlocked,
+                        onBlockScreenshots = {
+                            screenshotsBlocked = it
+                            ScreenshotPrefs.save(this, it)
+                            blockScreenshots(it)
                         },
                         hasPin = hasPin,
                         onPin = { pin ->

@@ -917,6 +917,8 @@ fun SettingsScreen(
     onDuress: (String?) -> Unit,
     autoDeleteDays: Int,
     onAutoDelete: (Int) -> Unit,
+    blockScreenshots: Boolean,
+    onBlockScreenshots: (Boolean) -> Unit,
     onWipe: () -> Unit,
     onTestData: () -> Unit,
     onResendNow: () -> Unit,
@@ -1055,6 +1057,16 @@ fun SettingsScreen(
                             }
                             if (hasDuress) TextButton(onClick = { onDuress(null) }) { Text(stringResource(R.string.pin_remove)) }
                         }
+                    }
+                }
+                Setting(stringResource(R.string.screenshots_title), stringResource(R.string.screenshots_note)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            stringResource(if (blockScreenshots) R.string.state_on else R.string.state_off),
+                            Modifier.weight(1f),
+                            style = MaterialTheme.typography.bodyLarge,
+                        )
+                        Switch(checked = blockScreenshots, onCheckedChange = onBlockScreenshots)
                     }
                 }
                 Setting(stringResource(R.string.wipe_title), stringResource(R.string.wipe_short)) {

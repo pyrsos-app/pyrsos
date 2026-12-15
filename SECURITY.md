@@ -29,8 +29,9 @@
   given are also taken back once it leaves the screen, as on a phone where it was just installed.
 - **Old messages.** Messages can delete themselves from your phone after a day, a week or a month.
 - **Your keyboard.** The message field asks the keyboard not to learn what you type there.
-- **Screenshot protection.** Screenshots and screen recordings show nothing of Pyrsos, and neither
-  does the list of recent apps.
+- **Screenshot protection, if you turn it on.** With "Block screenshots" on in Settings,
+  screenshots and screen recordings show nothing of Pyrsos, and neither does the list of recent
+  apps. It is off at first.
 - **The system log.** Release builds write nothing to it, so it holds no record of meetings. If
   Pyrsos crashes, Android itself writes the crash to the log; Pyrsos closes without handing Android
   a crash report to keep.
